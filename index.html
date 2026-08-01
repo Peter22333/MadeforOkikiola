@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Okikiola 🌸</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blush: #ffe1ec;
+    --blush-deep: #ffc4d9;
+    --rose: #e8547c;
+    --rose-deep: #c93866;
+    --lavender: #cfb3ea;
+    --cream: #fff8f3;
+    --gold: #e0ac4f;
+    --plum: #4a2545;
+    --plum-soft: #7a4a6d;
+    --paper: #fffaf6;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html,body{
+    margin:0; padding:0; min-height:100vh;
+    font-family:'Quicksand', sans-serif;
+    color: var(--plum);
+    background: radial-gradient(circle at 20% 15%, #ffeef4 0%, #fbdfe9 35%, #f3d3e6 65%, #e9c4dd 100%);
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3, .display{
+    font-family:'Cormorant Garamond', serif;
+  }
+
+  .screen{
+    min-height:100vh;
+    width:100%;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    padding: 24px;
+  }
+  .screen.active{ display:flex; }
+
+  /* ---------- floating petals background ---------- */
+  .petals{
+    position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+  }
+  .petal{
+    position:absolute; top:-40px;
+    font-size: 18px;
+    opacity:0.75;
+    animation: fall linear infinite, sway ease-in-out infinite;
+    filter: drop-shadow(0 2px 2px rgba(200,80,120,0.15));
+  }
+  @keyframes fall{
+    to{ transform: translateY(110vh); }
+  }
+  @keyframes sway{
+    0%,100%{ margin-left: -20px; }
+    50%{ margin-left: 20px; }
+  }
+
+  /* ---------- TEASER ---------- */
+  .teaser-card{
+    position:relative; z-index:1;
+    background: linear-gradient(180deg, var(--paper), #fff3f8);
+    border-radius: 22px;
+    padding: 56px 40px 48px;
+    max-width: 460px;
+    width:100%;
+    text-align:center;
+    box-shadow: 0 30px 60px -20px rgba(180,60,100,0.35), 0 0 0 1px rgba(255,255,255,0.6) inset;
+    border: 1px solid rgba(232,84,124,0.15);
+  }
+
+  .envelope-wrap{
+    width: 170px; height: 120px;
+    margin: 0 auto 28px;
+    position:relative;
+    cursor:pointer;
+    perspective: 800px;
+  }
+  .envelope-body{
+    position:absolute; inset:0;
+    background: linear-gradient(160deg, #ffd3e2, #ffb9d1);
+    border-radius: 8px;
+    box-shadow: 0 14px 26px -10px rgba(200,60,100,0.45);
+  }
+  .envelope-body::before, .envelope-body::after{
+    content:"";
+    position:absolute; top:0; width:0; height:0;
+  }
+  .envelope-flap{
+    position:absolute; left:0; top:0; width:100%; height:62%;
+    background: linear-gradient(160deg, #ffbfd6, #ff9dbf);
+    clip-path: polygon(0 0, 100% 0, 50% 78%);
+    transform-origin: top;
+    transition: transform 0.7s cubic-bezier(.6,-0.28,.74,.05);
+    border-radius: 8px 8px 0 0;
+    z-index:3;
+  }
+  .envelope-wrap.open .envelope-flap{
+    transform: rotateX(180deg);
+  }
+  .seal{
+    position:absolute; left:50%; top:46%;
+    width:38px; height:38px; margin:-19px 0 0 -19px;
+    background: radial-gradient(circle at 35% 30%, #f2b6cd, var(--rose-deep));
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:16px; color:#fff0f5;
+    z-index:4;
+    box-shadow: 0 4px 10px rgba(160,30,70,0.4);
+    transition: opacity 0.3s ease 0.15s, transform 0.3s ease 0.15s;
+  }
+  .envelope-wrap.open .seal{ opacity:0; transform: scale(0.4); }
+  .envelope-shadow{
+    position:absolute; bottom:-14px; left:10%; width:80%; height:14px;
+    background: radial-gradient(ellipse at center, rgba(150,40,80,0.28), transparent 70%);
+    filter: blur(2px);
+  }
+  .peek{
+    position:absolute; left:8%; top:10%; width:84%; height:70%;
+    background: var(--cream);
+    border-radius:4px;
+    z-index:2;
+    display:flex; align-items:center; justify-content:center;
+    font-size: 22px;
+  }
+
+  .eyebrow{
+    letter-spacing: 3px; text-transform:uppercase; font-size:11px;
+    color: var(--rose-deep); font-weight:700; margin-bottom:8px;
+  }
+  .teaser-title{
+    font-size: 34px; font-weight:600; margin: 0 0 10px; color: var(--plum);
+  }
+  .teaser-sub{
+    font-size:15px; color: var(--plum-soft); line-height:1.6; margin: 0 0 26px;
+  }
+  .btn{
+    appearance:none; border:none; cursor:pointer;
+    font-family:'Quicksand', sans-serif; font-weight:700; font-size:15px;
+    padding: 14px 30px; border-radius: 999px;
+    background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+    color: #fff6f9;
+    box-shadow: 0 10px 24px -8px rgba(200,50,95,0.55);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    letter-spacing:0.3px;
+  }
+  .btn:hover{ transform: translateY(-2px); box-shadow: 0 14px 30px -8px rgba(200,50,95,0.65); }
+  .btn:active{ transform: translateY(0px) scale(0.98); }
+  .btn.ghost{
+    background: transparent; color: var(--rose-deep);
+    box-shadow:none; border: 1.5px solid var(--rose);
+  }
+  .hint{ font-size:12px; color:#b98aa6; margin-top:16px; }
+
+  /* ---------- WISH LETTER ---------- */
+  .letter-card{
+    position:relative; z-index:1;
+    max-width: 560px; width:100%;
+    background: var(--paper);
+    border-radius: 20px;
+    padding: 44px 38px 38px;
+    box-shadow: 0 30px 70px -20px rgba(160,50,95,0.4);
+    border: 1px solid rgba(232,84,124,0.15);
+    animation: riseIn 0.7s cubic-bezier(.2,.8,.2,1);
+  }
+  @keyframes riseIn{
+    from{ opacity:0; transform: translateY(24px) scale(0.98); }
+    to{ opacity:1; transform:none; }
+  }
+  .corner-flourish{
+    position:absolute; font-size: 20px; opacity:0.6;
+  }
+  .corner-flourish.tl{ top:14px; left:18px; }
+  .corner-flourish.br{ bottom:14px; right:18px; transform: rotate(180deg); }
+
+  .letter-heading{
+    text-align:center; margin-bottom: 22px;
+  }
+  .letter-heading .kicker{
+    font-size:12px; letter-spacing:3px; text-transform:uppercase;
+    color: var(--gold); font-weight:700; margin-bottom:6px;
+  }
+  .letter-heading h1{
+    font-size: 32px; margin:0; color: var(--rose-deep); font-weight:600;
+  }
+  .letter-body{
+    font-size: 17px; line-height: 1.85; color: var(--plum);
+  }
+  .letter-body p{ margin: 0 0 16px; }
+  .signoff{
+    margin-top: 10px; font-style: italic; color: var(--plum-soft);
+  }
+  .signoff .name{
+    display:block; font-family:'Cormorant Garamond', serif; font-size:24px;
+    color: var(--rose-deep); font-style:normal; margin-top:4px;
+  }
+  .letter-cta{ text-align:center; margin-top:30px; }
+
+  /* ---------- SURPRISE ---------- */
+  .surprise-card{
+    position:relative; z-index:1;
+    max-width: 620px; width:100%; text-align:center;
+    background: var(--paper);
+    border-radius:20px;
+    padding: 44px 34px 40px;
+    box-shadow: 0 30px 70px -20px rgba(160,50,95,0.4);
+    border: 1px solid rgba(232,84,124,0.15);
+  }
+  .surprise-title{ font-size:30px; margin:0 0 6px; color:var(--rose-deep); font-weight:600; }
+  .surprise-sub{ font-size:14px; color:var(--plum-soft); margin: 0 0 30px; }
+
+  .gifts{
+    display:flex; gap:18px; justify-content:center; flex-wrap:wrap;
+  }
+  .gift{
+    width: 150px; height: 170px;
+    border-radius: 16px;
+    background: linear-gradient(160deg, var(--lavender), #f3c8de);
+    cursor:pointer;
+    position:relative;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:8px;
+    box-shadow: 0 14px 24px -10px rgba(150,60,120,0.4);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.4s ease;
+    border: 2px solid rgba(255,255,255,0.5);
+  }
+  .gift:hover{ transform: translateY(-6px) rotate(-1deg); box-shadow: 0 20px 30px -10px rgba(150,60,120,0.5); }
+  .gift .ribbon-v{
+    position:absolute; top:0; bottom:0; left:50%; width:14px; margin-left:-7px;
+    background: linear-gradient(180deg, var(--gold), #f0c46f);
+  }
+  .gift .ribbon-h{
+    position:absolute; left:0; right:0; top:50%; height:14px; margin-top:-7px;
+    background: linear-gradient(90deg, var(--gold), #f0c46f);
+  }
+  .gift .bow{ font-size:30px; z-index:2; display:flex; align-items:center; justify-content:center; }
+  .gift .bow svg{ width:40px; height:40px; display:block; }
+  .reveal-icon svg{ width:52px; height:52px; }
+  .chip svg{ width:16px; height:16px; vertical-align:-3px; margin-right:4px; }
+  .gift .label{
+    font-size:12px; letter-spacing:1.5px; text-transform:uppercase;
+    font-weight:700; color: var(--plum); z-index:2;
+  }
+  .gifts.locked .gift{ pointer-events:none; }
+  .gifts.locked .gift.not-picked{ opacity:0.35; transform: scale(0.94); }
+  .gifts.locked .gift.picked{
+    transform: scale(1.06) translateY(-6px);
+    box-shadow: 0 24px 34px -8px rgba(200,60,110,0.55);
+    background: linear-gradient(160deg, #ffd9e8, #ffc0d8);
+  }
+
+  .reveal{
+    margin-top: 30px;
+    display:none;
+    animation: riseIn 0.5s ease;
+  }
+  .reveal.show{ display:block; }
+  .reveal-icon{ font-size: 44px; margin-bottom:6px; }
+  .reveal-title{ font-size:26px; margin:0 0 4px; color: var(--rose-deep); }
+  .reveal-sub{ font-size:14px; color: var(--plum-soft); margin: 0 0 18px; }
+
+  .whatsapp-btn{
+    display:inline-flex; align-items:center; gap:10px;
+    text-decoration:none;
+    padding: 14px 28px; border-radius:999px;
+    background: linear-gradient(135deg, #25D366, #1fb457);
+    color:#fff; font-weight:700; font-size:15px;
+    box-shadow: 0 12px 26px -10px rgba(37,211,102,0.6);
+    transition: transform 0.2s ease;
+  }
+  .whatsapp-btn:hover{ transform: translateY(-2px); }
+
+  .all-gifts{
+    margin-top: 26px; padding-top: 22px; border-top: 1px dashed rgba(232,84,124,0.3);
+  }
+  .all-gifts p{ font-size:12px; color:#b98aa6; letter-spacing:1px; text-transform:uppercase; margin-bottom:12px; }
+  .all-gifts-list{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+  .chip{
+    font-size:13px; font-weight:600; padding:8px 14px; border-radius:999px;
+    background: var(--blush); color: var(--rose-deep); border:1px solid var(--blush-deep);
+  }
+  .chip.chosen{ background: var(--rose); color:#fff; }
+
+  .confetti-piece{
+    position:fixed; top:-20px; z-index:50; pointer-events:none;
+    animation: confetti-fall linear forwards;
+  }
+  @keyframes confetti-fall{
+    to{ transform: translateY(105vh) rotate(540deg); opacity:0.9; }
+  }
+
+  @media (max-width:600px){
+    .screen{ padding: 16px; align-items:flex-start; padding-top: 32px; }
+    .teaser-card, .letter-card, .surprise-card{
+      padding: 34px 22px 30px;
+      border-radius: 18px;
+    }
+    .teaser-title{ font-size: clamp(24px, 7vw, 30px); }
+    .teaser-sub{ font-size: 14px; }
+    .envelope-wrap{ width: 140px; height: 100px; }
+    .letter-heading h1{ font-size: clamp(24px, 7vw, 28px); }
+    .letter-body{ font-size: 15px; line-height: 1.75; }
+    .signoff .name{ font-size: 21px; }
+    .surprise-title{ font-size: clamp(22px, 6.5vw, 27px); }
+    .surprise-sub{ font-size: 13px; }
+    .gifts{ gap: 12px; }
+    .gift{ width: 104px; height: 132px; border-radius: 14px; }
+    .gift .bow svg{ width: 32px; height: 32px; }
+    .gift .label{ font-size: 10px; letter-spacing: 0.5px; }
+    .reveal-icon{ font-size: 36px; }
+    .reveal-icon svg{ width: 44px; height: 44px; }
+    .reveal-title{ font-size: 22px; }
+    .whatsapp-btn{ padding: 13px 20px; font-size: 13.5px; max-width: 100%; }
+    .btn{ padding: 13px 22px; font-size: 14px; max-width: 100%; }
+    .all-gifts-list{ gap: 8px; }
+    .chip{ font-size: 12px; padding: 7px 12px; }
+  }
+
+  @media (max-width:360px){
+    .teaser-card, .letter-card, .surprise-card{ padding: 28px 16px 26px; }
+    .gift{ width: 92px; height: 118px; }
+    .gift .bow svg{ width: 26px; height: 26px; }
+    .gift .label{ font-size: 9px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="petals" id="petals"></div>
+
+<!-- SCREEN 1: TEASER -->
+<section class="screen active" id="screen-teaser">
+  <div class="teaser-card">
+    <div class="eyebrow">A little something for you</div>
+    <div class="envelope-wrap" id="envelope" onclick="openEnvelope()">
+      <div class="envelope-shadow"></div>
+      <div class="envelope-body"></div>
+      <div class="peek">🌸💌🌸</div>
+      <div class="envelope-flap"></div>
+      <div class="seal">❤</div>
+    </div>
+    <h1 class="teaser-title">Okikiola,<br>you have a letter</h1>
+    <p class="teaser-sub">Someone thought of you today and wrote you something. Tap the envelope to open it. 💕</p>
+    <button class="btn" onclick="goToWish()">Open My Letter 💌</button>
+    <div class="hint">go on, tap it 👆</div>
+  </div>
+</section>
+
+<!-- SCREEN 2: WISH -->
+<section class="screen" id="screen-wish">
+  <div class="letter-card">
+    <span class="corner-flourish tl">🌸</span>
+    <span class="corner-flourish br">🌸</span>
+    <div class="letter-heading">
+      <div class="kicker">Happy Girlfriend's Day</div>
+      <h1>For Okikiola 🌸</h1>
+    </div>
+    <div class="letter-body">
+      <p>Happy Girlfriend's Day, Okikiola. 🌸</p>
+      <p>I know we're not officially together, and I completely respect that.</p>
+      <p>I still wanted to take a moment today to appreciate the amazing person you are. Your kindness, your smile, your calm nature, and the little things that make you uniquely you have never gone unnoticed.</p>
+      <p>Whether today is just another day to you or one worth celebrating, I genuinely hope it brings you peace, happiness, and beautiful moments that leave you smiling.</p>
+      <p>Thank you for simply being you. You are appreciated more than you probably know.</p>
+      <p>Wishing you nothing but joy today and always.</p>
+      <p class="signoff">With warm wishes,<span class="name">Opeyemi ❤️</span></p>
+    </div>
+    <div class="letter-cta">
+      <button class="btn" onclick="goToSurprise()">There's a surprise for you too 🎁</button>
+    </div>
+  </div>
+</section>
+
+<!-- SCREEN 3: SURPRISE -->
+<section class="screen" id="screen-surprise">
+  <div class="surprise-card">
+    <div class="surprise-title">Pick a mystery gift 🎁</div>
+    <div class="surprise-sub">Three little boxes, one is yours. Choose with your heart 💗</div>
+    <div class="gifts" id="giftsRow"></div>
+
+    <div class="reveal" id="reveal">
+      <div class="reveal-icon" id="revealIcon">🎉</div>
+      <h2 class="reveal-title" id="revealTitle"></h2>
+      <p class="reveal-sub">Screenshot this and send it to me on WhatsApp to claim your gift 👇</p>
+      <a href="https://wa.me/2347011793708" target="_blank" rel="noopener" class="whatsapp-btn">
+        💬 Send Screenshot on WhatsApp
+      </a>
+
+      <div class="all-gifts">
+        <p>Here's everything that was in the boxes</p>
+        <div class="all-gifts-list" id="allGiftsList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // ---------- floating petals ----------
+  const petalEmojis = ['🌸','💮','🌷','💗'];
+  const petalsContainer = document.getElementById('petals');
+  for(let i=0;i<18;i++){
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = petalEmojis[Math.floor(Math.random()*petalEmojis.length)];
+    p.style.left = Math.random()*100 + 'vw';
+    p.style.fontSize = (14 + Math.random()*14) + 'px';
+    p.style.animationDuration = (9 + Math.random()*10) + 's, ' + (3+Math.random()*2) + 's';
+    p.style.animationDelay = (Math.random()*10) + 's, 0s';
+    petalsContainer.appendChild(p);
+  }
+
+  function showScreen(id){
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function openEnvelope(){
+    document.getElementById('envelope').classList.add('open');
+  }
+
+  function goToWish(){
+    showScreen('screen-wish');
+  }
+
+  function goToSurprise(){
+    showScreen('screen-surprise');
+    buildGifts();
+  }
+
+  // ---------- gifts ----------
+  const svgSpotify = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="12" cy="12" r="12" fill="#1DB954"/>
+      <path d="M6 9.3c4-1.1 8.2-1.1 12.1.4" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+      <path d="M6.5 12.9c3.4-1 7-1 10.3.4" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+      <path d="M7.2 16.3c2.7-.8 5.6-.8 8.3.2" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+    </svg>`;
+  const svgNetflix = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <rect width="24" height="24" rx="5" fill="#E50914"/>
+      <path d="M7.2 4v16h2.1V11.6L14.6 20h2.2V4h-2.1v8.3L9.3 4z" fill="#ffffff"/>
+    </svg>`;
+  const svgData = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="12" cy="12" r="12" fill="#E0AC4F"/>
+      <path d="M6 15.5l2.6-3.2M10 15.5l3.4-5.4M14.3 15.5l4.1-7.4" stroke="#fff5e6" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+      <circle cx="6" cy="15.5" r="1.1" fill="#fff5e6"/>
+      <circle cx="10" cy="15.5" r="1.1" fill="#fff5e6"/>
+      <circle cx="14.3" cy="15.5" r="1.1" fill="#fff5e6"/>
+    </svg>`;
+
+  const giftData = [
+    { key:'spotify', icon:svgSpotify, label:'Spotify Premium', name:'Spotify Premium' },
+    { key:'netflix', icon:svgNetflix, label:'Netflix Subscription', name:'Netflix Subscription' },
+    { key:'data', icon:svgData, label:'20GB Data Bundle', name:'20GB Data Bundle' }
+  ];
+
+  let currentOrder = [];
+  let picked = false;
+
+  function shuffle(arr){
+    const a = arr.slice();
+    for(let i=a.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      [a[i],a[j]] = [a[j],a[i]];
+    }
+    return a;
+  }
+
+  function buildGifts(){
+    picked = false;
+    currentOrder = shuffle(giftData);
+    const row = document.getElementById('giftsRow');
+    row.className = 'gifts';
+    row.innerHTML = '';
+    document.getElementById('reveal').classList.remove('show');
+
+    currentOrder.forEach((g, idx) => {
+      const box = document.createElement('div');
+      box.className = 'gift';
+      box.dataset.key = g.key;
+      box.innerHTML = `
+        <div class="ribbon-v"></div>
+        <div class="ribbon-h"></div>
+        <div class="bow">🎁</div>
+        <div class="label">Box ${idx+1}</div>
+      `;
+      box.onclick = () => pickGift(g, box);
+      row.appendChild(box);
+    });
+  }
+
+  function pickGift(gift, boxEl){
+    if(picked) return;
+    picked = true;
+    const row = document.getElementById('giftsRow');
+    row.classList.add('locked');
+
+    row.querySelectorAll('.gift').forEach(el => {
+      if(el === boxEl){
+        el.classList.add('picked');
+        el.querySelector('.bow').innerHTML = gift.icon;
+        el.querySelector('.label').textContent = gift.label;
+      } else {
+        el.classList.add('not-picked');
+      }
+    });
+
+    setTimeout(() => {
+      document.getElementById('revealIcon').innerHTML = gift.icon;
+      document.getElementById('revealTitle').textContent = 'You picked: ' + gift.name + '! 🎉';
+      document.getElementById('reveal').classList.add('show');
+
+      const list = document.getElementById('allGiftsList');
+      list.innerHTML = '';
+      giftData.forEach(g => {
+        const chip = document.createElement('span');
+        chip.className = 'chip' + (g.key === gift.key ? ' chosen' : '');
+        chip.innerHTML = g.icon + ' ' + g.name;
+        list.appendChild(chip);
+      });
+
+      launchConfetti();
+      document.getElementById('reveal').scrollIntoView({behavior:'smooth', block:'nearest'});
+    }, 600);
+  }
+
+  function launchConfetti(){
+    const colors = ['#e8547c','#e0ac4f','#cfb3ea','#ffb9d1','#fff8f3'];
+    for(let i=0;i<40;i++){
+      const c = document.createElement('div');
+      c.className = 'confetti-piece';
+      c.style.left = Math.random()*100 + 'vw';
+      c.style.width = c.style.height = (6+Math.random()*6)+'px';
+      c.style.background = colors[Math.floor(Math.random()*colors.length)];
+      c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      c.style.animationDuration = (2.5 + Math.random()*2) + 's';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 5000);
+    }
+  }
+</script>
+</body>
+</html>
